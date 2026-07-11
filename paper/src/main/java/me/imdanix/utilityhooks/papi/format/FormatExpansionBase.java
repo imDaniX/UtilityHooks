@@ -30,8 +30,8 @@ public abstract class FormatExpansionBase extends ExpansionBase implements Relat
 
     private <E> @Nullable String commonRequestLogic(
             @NotNull String params,
-            @NotNull Function<String, E> expansionFunct,
-            @NotNull BiFunction<E, String, String> parserFunct
+            @NotNull Function<String, @Nullable E> expansionFunct,
+            @NotNull BiFunction<@NotNull E, String, String> parserFunct
     ) {
         String[] split = params.split("_", 2);
         E expansion = expansionFunct.apply(split[PLACEHOLDER_INDEX]);

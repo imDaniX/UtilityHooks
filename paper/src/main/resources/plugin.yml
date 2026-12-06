@@ -4,5 +4,7 @@ description: '${project.description}'
 main: me.imdanix.utilityhooks.UtilityHooksPaper
 api-version: '1.21.11'
 author: imDaniX
-softdepend:
-  - PlaceholderAPI
+softdepend: [ PlaceholderAPI ]
+commands:
+  utilityhooks:
+    permission: 'utilityhooks.admin'

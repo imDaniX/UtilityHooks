@@ -28,17 +28,23 @@ public abstract class ExpansionBase extends PlaceholderExpansion implements Hook
     }
 
     @Override
-    public boolean persist() {
+    public final boolean persist() {
         return true;
     }
 
     @Override
-    public boolean hook() {
+    public final boolean hook() {
         return register();
     }
 
+    protected boolean hookExpansion() {
+        return true;
+    }
+
     @Override
-    public void unhook() {
+    public final void unhook() {
         unregister();
     }
+
+    protected void unhookExpansion() { }
 }

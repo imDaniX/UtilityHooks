@@ -19,7 +19,7 @@ public abstract class FormatExpansionBase extends ExpansionBase implements Relat
         return commonRequestLogic(
                 params,
                 (name) -> getExpansion(name) instanceof Relational relational ? relational : null,
-                (rel, str) -> rel.onPlaceholderRequest(player1, player2, params)
+                (rel, str) -> rel.onPlaceholderRequest(player1, player2, str)
         );
     }
 

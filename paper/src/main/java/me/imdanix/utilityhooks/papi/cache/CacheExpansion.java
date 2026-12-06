@@ -53,8 +53,8 @@ public class CacheExpansion extends ExpansionBase implements Cacheable, Cleanabl
 
     private @Nullable String findResult(@Nullable OfflinePlayer player, long offset, @NotNull String phName, @NotNull String params) {
         UUID id = player == null ? ZERO_UUID : player.getUniqueId();
-        var playerCache = cache.computeIfAbsent(id, (v) -> new ConcurrentHashMap<>());
-        CachedResult result = playerCache.compute(params, (k, existing) -> {
+        var playerCache = cache.computeIfAbsent(id, _ -> new ConcurrentHashMap<>());
+        CachedResult result = playerCache.compute(params, (_, existing) -> {
             if (existing == null || (offset != 0 && existing.isOutdated(offset))) {
                 PlaceholderExpansion expansion = getExpansion(phName);
                 return new CachedResult(
